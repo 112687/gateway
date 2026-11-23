@@ -55,3 +55,4 @@ cross-compile:
 	@-$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 	@-./$@
 	@-rm $@ $^
+
