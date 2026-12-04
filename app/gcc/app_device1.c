@@ -1,11 +1,11 @@
 #define _GNU_SOURCE
 
 #include "app_device.h"
-#include "app_message.h"
+// #include "app_message.h"
 #include "log/log.h"
 #include "app_pool.h"
 #include "app_mqtt.h"
-#include "app_common.h"
+// #include "app_common.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

@@ -1,15 +1,21 @@
+
 #if !defined(__APP_MESSAGE_H)
 
 #define __APP_MESSAGE_H
-
+#include <string>
+#include <vector>
 /*
 @brief 字符数组转换成json消息 
 @param chars 字符数组
 @param len 字符数组长度
 @return json字符串
  */
+using namespace std;
+class AppMessage
+{ 
+    public:
 
- char *app_message_chars2Json(char *chars,int len);
+    string app_message_chars2Json(const vector<char>& chars);
 
  
 
@@ -23,7 +29,33 @@
   * 
   *  
   * */ 
- int app_message_json2Chars(char *json,char *chars_buf,int buf_size);
-
+    int app_message_json2Chars(string json_str, vector<char>& chars_buf);
+};
 
 #endif // __APP_MESSAGE_H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

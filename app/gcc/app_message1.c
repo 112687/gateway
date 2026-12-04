@@ -2,8 +2,9 @@
 #include "log/log.h"
 #include <string.h>
 #include <stdlib.h>
-#include "app_common.h"
-#include "app_message.h"
+// #include "app_message.h"
+// #include "app_common.h"
+// #include "app_message.h"
 
 /**
  * chars : 1 2 4 XX abcd

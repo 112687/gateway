@@ -1,5 +1,5 @@
 CC:=$(CROSS_COMPILE)gcc
-
+CXX := $(CROSS_COMPILE)g++
 BOARD_DIR := $(shell pwd)/
 PEER := root@127.0.0.1
 SSH_PORT := 2222
