@@ -79,6 +79,43 @@ target_link_libraries(app_buffer
     PRIVATE log
 )
 
+# ==================== 线程池模块 ====================
+
+add_library(app_pool STATIC
+    app/app_pool.cc
+)
+
+target_include_directories(app_pool
+    PUBLIC
+        app
+        app/include
+    PRIVATE
+        thirdparty/log
+)
+
+target_link_libraries(app_pool
+    PUBLIC Threads::Threads
+    PRIVATE log
+)
+
+# ==================== MQTT 模块 ====================
+
+find_package(PahoMqttCpp CONFIG REQUIRED)
+
+add_library(app_mqtt STATIC
+    app/app_mqtt.cc
+)
+
+target_include_directories(app_mqtt PUBLIC
+    app
+    app/include
+)
+
+target_link_libraries(app_mqtt
+    PUBLIC PahoMqttCpp::paho-mqttpp3
+    PRIVATE log
+)
+
 # ==================== 公共工具测试 ====================
 
 add_executable(app_common_test
@@ -114,3 +151,15 @@ target_link_libraries(app_buffer_test PRIVATE
 )
 
 add_test(NAME BufferTest COMMAND app_buffer_test)
+
+# ==================== 线程池测试 ====================
+
+add_executable(app_pool_test
+    test/app_pool_test.cc
+)
+
+target_link_libraries(app_pool_test PRIVATE
+    app_pool
+)
+
+add_test(NAME PoolTest COMMAND app_pool_test)

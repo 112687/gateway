@@ -1,8 +1,9 @@
-#include "app_pool.h"
+// #include "app_pool.h"
 #include"log/log.h"
 #include <pthread.h>
 #include <stdlib.h>
 #include <mqueue.h>
+#include "app_pool.h"
 
 
 static int thread_num; 
@@ -120,3 +121,4 @@ int app_pool_init(int pool_size){
 
 
     }
+
