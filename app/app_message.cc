@@ -78,12 +78,17 @@ int AppMessage::app_message_json2Chars(string json_str, vector<char> &chars_buf)
     int msg_len = msg.size();
 
     // 合并conn_type,id_len,msg_len.id,msg
-    chars_buf = {conn_type, id_len, msg_len};
+    
+    chars_buf = {
+    static_cast<char>(conn_type),
+    static_cast<char>(id_len),
+    static_cast<char>(msg_len)
+};
     chars_buf.insert(chars_buf.end(), id.begin(), id.end());
     chars_buf.insert(chars_buf.end(), msg.begin(), msg.end());
 
     // 返回实际写入的字符数组长度
     return chars_buf.size();
 
-    return 0;
+
 }
