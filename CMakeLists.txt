@@ -109,11 +109,32 @@ add_library(app_mqtt STATIC
 target_include_directories(app_mqtt PUBLIC
     app
     app/include
+    PRIVATE
+        thirdparty/log
 )
 
 target_link_libraries(app_mqtt
     PUBLIC PahoMqttCpp::paho-mqttpp3
     PRIVATE log
+)
+
+# ==================== 设备模块 ====================
+
+add_library(app_device STATIC
+    app/app_device.cc
+)
+
+target_include_directories(app_device PUBLIC
+    app
+    app/include
+)
+
+target_link_libraries(app_device
+    PUBLIC app_common
+    app_buffer
+    app_message
+    app_pool
+    app_mqtt
 )
 
 # ==================== 公共工具测试 ====================
@@ -163,3 +184,16 @@ target_link_libraries(app_pool_test PRIVATE
 )
 
 add_test(NAME PoolTest COMMAND app_pool_test)
+
+# ==================== MQTT 模块测试 ====================
+
+add_executable(app_mqtt_test
+    test/app_mqtt_test.cc
+)
+
+target_link_libraries(app_mqtt_test PRIVATE
+    app_mqtt
+    log
+)
+
+add_test(NAME MqttTest COMMAND app_mqtt_test)
