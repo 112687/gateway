@@ -119,22 +119,24 @@ target_link_libraries(app_mqtt
 )
 
 # ==================== 设备模块 ====================
-
+# 创建设备模块，静态库
 add_library(app_device STATIC
     app/app_device.cc
 )
-
+# 设备模块头文件目录
 target_include_directories(app_device PUBLIC
-    app
     app/include
+    PRIVATE
+        thirdparty/log
 )
-
+#声明依赖的模块
 target_link_libraries(app_device
     PUBLIC app_common
     app_buffer
     app_message
     app_pool
     app_mqtt
+
 )
 
 # ==================== 公共工具测试 ====================
@@ -197,3 +199,20 @@ target_link_libraries(app_mqtt_test PRIVATE
 )
 
 add_test(NAME MqttTest COMMAND app_mqtt_test)
+
+# ==================== 设备模块测试 ====================
+
+add_executable(app_device_test
+    test/app_device_test.cc
+)
+
+target_include_directories(app_device_test PRIVATE
+    thirdparty/log
+)
+
+target_link_libraries(app_device_test PRIVATE
+    app_device
+    log
+)
+
+add_test(NAME DeviceTest COMMAND app_device_test)
