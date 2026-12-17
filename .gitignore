@@ -1,12 +1,39 @@
-/.vscode
+# 编辑器与个人配置（保留共享的 CMakePresets.json）
+/.vscode/
+/CMakeUserPresets.json
+/compile_commands.json
 
-*.i  
-*.s     
-*.o     
+# CMake 构建目录及本地交叉编译环境
+/build/
+/build-*/
+/output/
+/toolchain/
+/sysroot/
 *.tar.gz
-output
-toolchain
-sysroot
-build
 
+# 编译中间文件及 Makefile 生成的程序
+*.i
+*.s
+*.o
+/gateway
+/*_test
+/test/make/main
+/test/cross_compile/hello
 
+# 日志、备份和 Python 缓存
+*.log
+*.bak
+__pycache__/
+*.pyc
+
+# 本地设备数据、人脸特征库和收发测试图片
+/test_dev_file
+/database/*
+!/database/README.md
+/test.jpg
+received_*.jpg
+
+# 模型转换中间文件和本地权重
+/check*.onnx
+/models/*.onnx
+/models/*.rknn

@@ -67,3 +67,6 @@ target_link_libraries(app_device_test PRIVATE
     app_device
     log
 )
+
+
+add_subdirectory(test_tcp)

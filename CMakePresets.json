@@ -1,0 +1,56 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "native",
+            "displayName": "本地编译 (x86_64)",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build-native",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "/usr/bin/gcc",
+                "CMAKE_CXX_COMPILER": "/usr/bin/g++",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "arm64",
+            "displayName": "RK3588 交叉编译 (ARM64)",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build-arm64",
+            "toolchainFile": "${sourceDir}/cmake/aarch64-linux.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TESTING": "ON"
+            }
+        },
+        {
+            "name": "arm32",
+            "displayName": "Luckfox 交叉编译 (ARM32)",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build-arm32",
+            "toolchainFile": "${sourceDir}/cmake/luckfox-arm32.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "BUILD_TCP_ONLY": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "native",
+            "configurePreset": "native"
+        },
+        {
+            "name": "arm64",
+            "configurePreset": "arm64"
+        },
+        {
+            "name": "arm32",
+            "configurePreset": "arm32"
+        }
+    ]
+}
